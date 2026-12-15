@@ -17,19 +17,22 @@ namespace SnakeGame
 
         public Game(Position p)
         {
-            Length = new Position(p.X - 1, p.Y - 1);
             Grid = new int[p.Y, p.X];
-            Snake = new Snake(this, new Position(4, 4));
+            Length = new Position(p.X - 1, p.Y - 1);
 
-            Win = false;
             CooldownDuration = TimeSpan.FromSeconds(0.75);
             NextMoveTime = DateTime.UtcNow + CooldownDuration;
+
+            Win = false;
+            Snake = new Snake(this, new Position(4, 4));
         }
 
         public void UpdateSnakePosition()
         {
-            if (DateTime.UtcNow >= NextMoveTime && !Snake.Dead)
+
+            if (DateTime.UtcNow >= NextMoveTime && !Snake.Dead && !Win)
             {
+                Snake.CheckVictory();
                 Snake.CheckFuturePositions();
 
                 switch (Direction)
@@ -56,7 +59,7 @@ namespace SnakeGame
                 }
                 if (!Snake.Dead)
 
-                Snake.MoveBodies();
+                    Snake.MoveBodies();
 
                 Snake.EatFruit();
 

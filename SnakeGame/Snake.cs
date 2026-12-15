@@ -1,4 +1,6 @@
 using System;
+using System.Linq.Expressions;
+using System.Runtime.InteropServices;
 
 namespace SnakeGame
 {
@@ -49,6 +51,17 @@ namespace SnakeGame
             Screen.PrintGame(Game);
         }
 
+        public void Victory()
+        {
+            foreach (Body b in Bodies)
+            {
+                Game.PlaceSnake(-3, b.Position);
+            }
+
+            Game.Win = true;
+            Screen.PrintGame(Game);
+        }
+
         public bool CheckFruit()
         {
             foreach (int i in Game.Grid)
@@ -63,29 +76,47 @@ namespace SnakeGame
         {
             if (!CheckFruit())
             {
-                AddNewBodie(new Position(0, 0));
+                AddNewBodie(Bodies[BodiesCount - 2].Position);
                 Game.PlaceFruit(GetRandomPosition());
             }
         }
 
         public void AddNewBodie(Position p)
         {
-            Bodies.Add(new Body(Game, BodiesCount, new Position(p.X, p.Y)));
+            Bodies.Add(new Body(Game, BodiesCount, p));
             Game.PlaceSnake(BodiesCount, new Position(p.X, p.Y));
             BodiesCount++;
         }
 
         public Position GetRandomPosition()
         {
-            bool repeat = true;
-            while (repeat)
+            for (int i = 0; i < Game.Length.Y; i++)
             {
-                int x = Random.Shared.Next(0, Game.Length.X);
-                int y = Random.Shared.Next(0, Game.Length.Y);
-                if (Game.Grid[y, x] == 0)
-                    return new Position(x, y);
+                for (int j = 0; j < Game.Length.X; j++)
+                {
+                    if (Game.Grid[i, j] == 0)
+                        return new Position(i, j);
+                }
             }
+            Victory();
             return new Position();
+        }
+
+        public void CheckVictory()
+        {
+            bool victory = true;
+            foreach (int i in Game.Grid)
+            {
+                if (i == 0)
+                {
+                    victory = false;
+                }
+            }
+            
+            if (victory)
+            {
+                Victory();
+            }
         }
     }
 }

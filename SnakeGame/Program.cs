@@ -21,7 +21,6 @@ namespace SnakeGame
 
                 string message = game.Snake.Dead ? "YOU DIED" : "YOU WIN";
                 Console.WriteLine(message);
-
             }
             catch (Exception e)
             {

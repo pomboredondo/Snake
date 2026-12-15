@@ -7,34 +7,48 @@ namespace SnakeGame
         public static void PrintGame(Game game) // □ ▢ ■ ▪ ▫ ▣ ▤ ▥ ▦ ▧ // # , - 
         {
             Console.Clear();
-            for (int i = 0; i < 8; i++)
+            for (int i = 0; i < game.Length.Y; i++)
             {
-                for (int j = 0; j < 8; j++)
+                for (int j = 0; j < game.Length.X; j++)
                 {
-                    if (game.Grid[i, j] == 0) // Vazio
+                    if (game.Grid[i, j] == 0) // Null
                     {
                         Console.Write("▢ ");
                     }
-                    else if (game.Grid[i, j] == -1) // Fruta
+                    else if (game.Grid[i, j] == -1) // Fruit
                     {
                         ConsoleColor aux = Console.ForegroundColor;
                         Console.ForegroundColor = ConsoleColor.Red;
                         Console.Write("■ ");
                         Console.ForegroundColor = aux;
                     }
-                    else if (game.Grid[i, j] == -2) // Snake morta
+                    else if (game.Grid[i, j] == -2) // Dead snake 
                     {
                         ConsoleColor aux = Console.ForegroundColor;
                         Console.ForegroundColor = ConsoleColor.White;
                         Console.Write("■ ");
                         Console.ForegroundColor = aux;
                     }
-                    else if (game.Grid[i, j] > 0) // Snake
+                    else if (game.Grid[i, j] == -3) // Winner snake
+                    {
+                        ConsoleColor aux = Console.ForegroundColor;
+                        Console.ForegroundColor = ConsoleColor.Yellow;
+                        Console.Write("■ ");
+                        Console.ForegroundColor = aux;
+                    }
+                     else if (game.Grid[i, j] == 1) // Snake head
+                    {
+                        ConsoleColor aux = Console.ForegroundColor;
+                        Console.ForegroundColor = ConsoleColor.DarkGreen;
+                        Console.Write("▦ ");
+                        Console.ForegroundColor = aux;
+                    }
+                    else if (game.Grid[i, j] > 1) // Snake
                     {
                         ConsoleColor aux = Console.ForegroundColor;
                         Console.ForegroundColor = ConsoleColor.Green;
-                        Console.Write(game.Grid[i, j] + " ");
-                        //Console.Write("▦ "); 
+                        //Console.Write(game.Grid[i, j] + " ");
+                        Console.Write("▦ "); 
                         Console.ForegroundColor = aux;
                     }
                 }
