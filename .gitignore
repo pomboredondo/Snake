@@ -1,37 +1,63 @@
-bin
-obj
-node_modules
-out
-.roslyn/
-.roslynDevKit/
-.xamlTools/
+## .NET / C# Build & Artifacts
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+out/
+publish/
+
+bin/Debug/net11.0
+
+## Visual Studio / Rider / User-specific files
 .vs/
-.debugger/
-.razor/
-.razortelemetry/
-.razorDevKit/
-.razorExtension/
-.vscode-test/
-.roslynCopilot/
-.testDiscovery/
-msbuild/signing/signJs/*.log
-msbuild/signing/signVsix/*.log
-dist/
-*.razor.json
+.idea/
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
 
-install.*
+## Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
 
-*.vsix
-*.map
+## Test Results & Coverage
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.coverage
+*.coveragexml
+coverage*.json
+coverage*.xml
+coverage*.info
 
+## NuGet & Packages
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+project.lock.json
+project.fragment.lock.json
+artifacts/
 
-test/**/.vscode/launch.json
-test/**/.vscode/tasks.json
+## Secrets & Environment
+.env
+.env.*
+appsettings.Development.json
+secrets.json
 
-.logs/
-.nyc_output/
-coverage/
-
-\.DS_Store
-vsix/
-.vswebassemblybridge/
+## OS Files
+.DS_Store
+Thumbs.db
