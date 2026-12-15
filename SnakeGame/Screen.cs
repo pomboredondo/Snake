@@ -7,7 +7,7 @@ namespace SnakeGame
         public static void PrintKeyBindings()
         {
             Console.WriteLine("Key bindings:");
-            Console.WriteLine("To move: [ W A S D ]");
+            Console.WriteLine("To move: [ W A S D ] or [ Arrows ]");
             Console.WriteLine("To quit: [ Esc ]");
             Console.WriteLine();
             Console.Write("Press any key to continue");

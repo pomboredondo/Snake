@@ -81,27 +81,22 @@ namespace SnakeGame
             if (Console.KeyAvailable)
             {
                 ConsoleKeyInfo keyInfo = Console.ReadKey(intercept: true);
-                switch (keyInfo.Key)
+
+                if (keyInfo.Key == ConsoleKey.W || keyInfo.Key == ConsoleKey.UpArrow)
                 {
-                    case ConsoleKey.W:
-                        Input = CantMoveTo() != 'W' ? 'W' : Input;
-                        break;
-
-                    case ConsoleKey.S:
-                        Input = CantMoveTo() != 'S' ? 'S' : Input;
-                        break;
-
-                    case ConsoleKey.A:
-                        Input = CantMoveTo() != 'A' ? 'A' : Input;
-                        break;
-
-                    case ConsoleKey.D:
-                        Input = CantMoveTo() != 'D' ? 'D' : Input;
-                        break;
-
-                    case ConsoleKey.Escape:
-                        Input = '~';
-                    break;
+                    Input = CantMoveTo() != 'W' ? 'W' : Input;
+                }
+                else if (keyInfo.Key == ConsoleKey.S || keyInfo.Key == ConsoleKey.DownArrow)
+                {
+                    Input = CantMoveTo() != 'S' ? 'S' : Input;
+                }
+                else if (keyInfo.Key == ConsoleKey.A || keyInfo.Key == ConsoleKey.LeftArrow)
+                {
+                    Input = CantMoveTo() != 'A' ? 'A' : Input;
+                }
+                else if (keyInfo.Key == ConsoleKey.D || keyInfo.Key == ConsoleKey.RightArrow)
+                {
+                    Input = CantMoveTo() != 'D' ? 'D' : Input;
                 }
             }
         }
