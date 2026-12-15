@@ -1,5 +1,4 @@
 using System;
-using System.Security.Cryptography;
 
 namespace SnakeGame
 {
@@ -14,25 +13,28 @@ namespace SnakeGame
 
         public Snake Snake { get; set; }
         public bool Win { get; set; }
+        public bool SnakeDied { get; set; }
 
         public Game(Position p)
         {
             Grid = new int[p.Y, p.X];
             Length = new Position(p.X - 1, p.Y - 1);
 
-            CooldownDuration = TimeSpan.FromSeconds(0.75);
+            CooldownDuration = TimeSpan.FromSeconds(0.5);
             NextMoveTime = DateTime.UtcNow + CooldownDuration;
 
             Win = false;
+            SnakeDied = false;
             Snake = new Snake(this, new Position(4, 4));
+            PlaceFruit(Position.GetRandomValidPosition(this));
         }
 
         public void UpdateSnakePosition()
         {
 
-            if (DateTime.UtcNow >= NextMoveTime && !Snake.Dead && !Win)
+            if (DateTime.UtcNow >= NextMoveTime && !SnakeDied && !Win)
             {
-                Snake.CheckVictory();
+                CheckVictory();
                 Snake.CheckFuturePositions();
 
                 switch (Direction)
@@ -57,10 +59,10 @@ namespace SnakeGame
                         Snake.Bodies[0].MoveTo(new Position(Snake.Bodies[0].Position.X + 1, Snake.Bodies[0].Position.Y)); // Right
                         break;
                 }
-                if (!Snake.Dead)
-
+                if (!SnakeDied)
+                {
                     Snake.MoveBodies();
-
+                }
                 Snake.EatFruit();
 
                 NextMoveTime = DateTime.UtcNow + CooldownDuration;
@@ -130,5 +132,47 @@ namespace SnakeGame
         {
             Grid[p.Y, p.X] = 0;
         }
+
+        public void KillSnake()
+        {
+            foreach (Body b in Snake.Bodies)
+            {
+                PlaceSnake(-2, b.Position);
+            }
+
+            SnakeDied = true;
+            Screen.PrintGame(this);
+        }
+
+        public void Victory()
+        {
+            foreach (Body b in Snake.Bodies)
+            {
+                PlaceSnake(-3, b.Position);
+            }
+
+            Win = true;
+            Screen.PrintGame(this);
+        }
+
+        public bool CheckVictory()
+        {
+            bool victory = true;
+            foreach (int i in Grid)
+            {
+                if (i == 0)
+                {
+                    victory = false;
+                }
+            }
+
+            if (victory)
+            {
+                Victory();
+            }
+
+            return victory;
+        }
+
     }
 }

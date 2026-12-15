@@ -4,8 +4,6 @@ namespace SnakeGame
 {
     class Position
     {
-        public int[] XY { get; set; }
-
         public int X { get; set; }
         public int Y { get; set; }
 
@@ -13,18 +11,39 @@ namespace SnakeGame
         {
         }
 
-        public Position(int[] xy)
-        {
-            XY = xy;
-            X = XY[0];
-            Y = XY[1];
-        }
-
         public Position(int x, int y)
         {
-            XY = new int[2] { x, y };
             X = x;
             Y = y;
+        }
+
+        public static bool CheckValidPosition(Position p, Game game)
+        {
+            return p.Y >= 0 && p.Y < game.Length.Y && p.X >= 0 && p.X < game.Length.X;
+        }
+
+        public static bool CheckBodyInPosition(Position p, Game game)
+        {
+            return game.Grid[p.Y, p.X] > 0;
+        }
+
+        public static Position GetRandomValidPosition(Game game)
+        {
+            while (1 == 1)
+            {
+                int x = Random.Shared.Next(0, game.Length.X);
+                int y = Random.Shared.Next(0, game.Length.Y);
+
+                if (game.Grid[y, x] == 0)
+                {
+                    return new Position(x, y);
+                }
+                else if (game.CheckVictory())
+                {
+                    break;
+                }
+            }
+            return new Position();
         }
     }
 }

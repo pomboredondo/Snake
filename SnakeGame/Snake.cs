@@ -1,6 +1,4 @@
 using System;
-using System.Linq.Expressions;
-using System.Runtime.InteropServices;
 
 namespace SnakeGame
 {
@@ -8,15 +6,15 @@ namespace SnakeGame
     {
         public Game Game { get; set; }
 
-        public List<Body> Bodies { get; set; } = new List<Body>();
-        public int BodiesCount { get; set; } = 1;
-
-        public bool Dead { get; set; }
+        public List<Body> Bodies { get; set; }
+        public int BodiesCount { get; set; }
 
         public Snake(Game game, Position p)
         {
             Game = game;
-            Dead = false;
+
+            Bodies = new List<Body>();
+            BodiesCount = 1;
 
             for (int i = 0; i < 4; i++) // Start 4 Bodies
             {
@@ -28,7 +26,7 @@ namespace SnakeGame
         {
             for (int i = 1; i < Bodies.Count; i++) // int i = 1; because we skip the head
             {
-                Bodies[i].MoveBody();
+                Bodies[i].MoveToFuturePosition();
             }
         }
 
@@ -38,28 +36,6 @@ namespace SnakeGame
             {
                 Bodies[i].FuturePosition = Bodies[i - 1].Position;
             }
-        }
-
-        public void TheSnakeDied()
-        {
-            foreach (Body b in Bodies)
-            {
-                Game.PlaceSnake(-2, b.Position);
-            }
-
-            Dead = true;
-            Screen.PrintGame(Game);
-        }
-
-        public void Victory()
-        {
-            foreach (Body b in Bodies)
-            {
-                Game.PlaceSnake(-3, b.Position);
-            }
-
-            Game.Win = true;
-            Screen.PrintGame(Game);
         }
 
         public bool CheckFruit()
@@ -72,15 +48,6 @@ namespace SnakeGame
             return false;
         }
 
-        public void EatFruit()
-        {
-            if (!CheckFruit())
-            {
-                AddNewBodie(Bodies[BodiesCount - 2].Position);
-                Game.PlaceFruit(GetRandomPosition());
-            }
-        }
-
         public void AddNewBodie(Position p)
         {
             Bodies.Add(new Body(Game, BodiesCount, p));
@@ -88,34 +55,12 @@ namespace SnakeGame
             BodiesCount++;
         }
 
-        public Position GetRandomPosition()
+        public void EatFruit()
         {
-            for (int i = 0; i < Game.Length.Y; i++)
+            if (!CheckFruit())
             {
-                for (int j = 0; j < Game.Length.X; j++)
-                {
-                    if (Game.Grid[i, j] == 0)
-                        return new Position(i, j);
-                }
-            }
-            Victory();
-            return new Position();
-        }
-
-        public void CheckVictory()
-        {
-            bool victory = true;
-            foreach (int i in Game.Grid)
-            {
-                if (i == 0)
-                {
-                    victory = false;
-                }
-            }
-            
-            if (victory)
-            {
-                Victory();
+                AddNewBodie(Bodies[BodiesCount - 2].Position);
+                Game.PlaceFruit(Position.GetRandomValidPosition(Game));
             }
         }
     }

@@ -43,11 +43,11 @@ namespace SnakeGame
                         Console.Write("▦ ");
                         Console.ForegroundColor = aux;
                     }
-                    else if (game.Grid[i, j] > 1) // Snake
+                    else if (game.Grid[i, j] > 1) // Snake body
                     {
                         ConsoleColor aux = Console.ForegroundColor;
                         Console.ForegroundColor = ConsoleColor.Green;
-                        //Console.Write(game.Grid[i, j] + " ");
+                        //Console.Write(game.Grid[i, j] + " "); // Debug
                         Console.Write("▦ "); 
                         Console.ForegroundColor = aux;
                     }

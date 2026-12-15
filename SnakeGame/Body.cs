@@ -1,5 +1,4 @@
 using System;
-using System.Runtime.CompilerServices;
 
 namespace SnakeGame
 {
@@ -22,7 +21,11 @@ namespace SnakeGame
 
         public void MoveTo(Position p)
         {
-            if (CheckValidPosition(p))
+            if (!Position.CheckValidPosition(p, Game) || Position.CheckBodyInPosition(p, Game))
+            {
+                Game.KillSnake();
+            }
+            else // (Position.CheckValidPosition(p, Game))
             {
                 Game.RemoveSnake(Position);
                 Game.PlaceSnake(ID, p);
@@ -30,25 +33,16 @@ namespace SnakeGame
                 Position = p;
                 Screen.PrintGame(Game);
             }
-            else
-            {
-                Game.Snake.TheSnakeDied();
-            }
+            
         }
 
-        public void MoveBody()
+        public void MoveToFuturePosition()
         {
             Game.RemoveSnake(Position);
             Position = FuturePosition;
             Game.PlaceSnake(ID, FuturePosition);
 
             Screen.PrintGame(Game);
-
-        }
-
-        public bool CheckValidPosition(Position p)
-        {
-            return p.Y >= 0 && p.Y <= Game.Length.Y && p.X >= 0 && p.X <= Game.Length.X;
         }
     }
 }
