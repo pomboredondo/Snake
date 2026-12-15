@@ -24,17 +24,18 @@ namespace SnakeGame
 
         public static bool CheckBodyInPosition(Position p, Game game)
         {
-            return game.Grid[p.Y, p.X] > 0;
+            return game.Grid[p.Y, p.X] == CellType.Body;
         }
 
         public static Position GetRandomValidPosition(Game game)
         {
-            while (1 == 1)
+            bool forever = true;
+            while (forever)
             {
                 int x = Random.Shared.Next(0, game.Length.X);
                 int y = Random.Shared.Next(0, game.Length.Y);
 
-                if (game.Grid[y, x] == 0)
+                if (game.Grid[y, x] == CellType.Empty)
                 {
                     return new Position(x, y);
                 }

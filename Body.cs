@@ -7,15 +7,16 @@ namespace SnakeGame
         public Game Game { get; set; }
 
         public int ID { get; set; }
+        public CellType CellType { get; set; }
 
         public Position Position { get; set; }
         public Position FuturePosition { get; set; }
 
-        public Body(Game game, int id, Position position)
+        public Body(Game game, int id, CellType cellType, Position position)
         {
             Game = game;
-
             ID = id;
+            CellType = cellType;
             Position = position;
         }
 
@@ -25,13 +26,12 @@ namespace SnakeGame
             {
                 Game.KillSnake();
             }
-            else // (Position.CheckValidPosition(p, Game))
+            else
             {
                 Game.RemoveSnake(Position);
-                Game.PlaceSnake(ID, p);
+                Game.PlaceSnake(CellType, p);
 
                 Position = p;
-                Screen.PrintGame(Game);
             }
         }
 
@@ -39,9 +39,7 @@ namespace SnakeGame
         {
             Game.RemoveSnake(Position);
             Position = FuturePosition;
-            Game.PlaceSnake(ID, FuturePosition);
-
-            Screen.PrintGame(Game);
+            Game.PlaceSnake(CellType, FuturePosition);
         }
     }
 }

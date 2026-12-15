@@ -33,7 +33,7 @@ namespace SnakeGame
                 }
                 Console.ForegroundColor = baseConsoleColor;
                 Console.WriteLine();
-                Console.Write("Press [ Esc ] to quit or any key to play again ");
+                Console.Write("Press any key to play again ");
                 Console.ReadKey();
             }
             else
@@ -54,40 +54,39 @@ namespace SnakeGame
                     {
                         Console.Write("▢ ");
                     }
-                    else if (game.Grid[i, j] == -1) // Fruit
+                    else if (game.Grid[i, j] == CellType.Body)
                     {
                         ConsoleColor aux = Console.ForegroundColor;
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        Console.Write("■ ");
+                        Console.ForegroundColor = ConsoleColor.Green;
+                        Console.Write("▦ ");
                         Console.ForegroundColor = aux;
                     }
-                    else if (game.Grid[i, j] == -2) // Dead snake 
-                    {
-                        ConsoleColor aux = Console.ForegroundColor;
-                        Console.ForegroundColor = ConsoleColor.White;
-                        Console.Write("■ ");
-                        Console.ForegroundColor = aux;
-                    }
-                    else if (game.Grid[i, j] == -3) // Winner snake
-                    {
-                        ConsoleColor aux = Console.ForegroundColor;
-                        Console.ForegroundColor = ConsoleColor.Yellow;
-                        Console.Write("■ ");
-                        Console.ForegroundColor = aux;
-                    }
-                    else if (game.Grid[i, j] == 1) // Snake head
+                    else if (game.Grid[i, j] == CellType.Head)
                     {
                         ConsoleColor aux = Console.ForegroundColor;
                         Console.ForegroundColor = ConsoleColor.DarkGreen;
                         Console.Write("▦ ");
                         Console.ForegroundColor = aux;
                     }
-                    else if (game.Grid[i, j] > 1) // Snake body
+                    else if (game.Grid[i, j] == CellType.Fruit)
                     {
                         ConsoleColor aux = Console.ForegroundColor;
-                        Console.ForegroundColor = ConsoleColor.Green;
-                        //Console.Write(game.Grid[i, j] + " "); // Debug
-                        Console.Write("▦ ");
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.Write("■ ");
+                        Console.ForegroundColor = aux;
+                    }
+                    else if (game.Grid[i, j] == CellType.DeadSnake)
+                    {
+                        ConsoleColor aux = Console.ForegroundColor;
+                        Console.ForegroundColor = ConsoleColor.White;
+                        Console.Write("■ ");
+                        Console.ForegroundColor = aux;
+                    }
+                    else if (game.Grid[i, j] == CellType.WinningSnake)
+                    {
+                        ConsoleColor aux = Console.ForegroundColor;
+                        Console.ForegroundColor = ConsoleColor.Yellow;
+                        Console.Write("■ ");
                         Console.ForegroundColor = aux;
                     }
                 }

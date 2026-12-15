@@ -6,59 +6,44 @@ namespace SnakeGame
     {
         public Game Game { get; set; }
 
-        public List<Body> Bodies { get; set; }
+        public List<Body> BodyParts { get; set; }
 
         public Snake(Game game, Position p)
         {
             Game = game;
+            BodyParts = new List<Body>();
 
-            Bodies = new List<Body>();
-
-            for (int i = 0; i < 4; i++) // Start 4 Bodies
-            {
-                AddNewBody(new Position(p.X - Bodies.Count, p.Y));
-            }
+            AddNewHead(new Position(p.X, p.Y)); // Start 1 Head
+            for (int i = 0; i < 3; i++)         // Start 3 Bodies
+                AddNewBody(new Position(p.X - BodyParts.Count, p.Y));
         }
 
         public void MoveBodies()
         {
-            for (int i = 1; i < Bodies.Count; i++) // int i = 1; because we skip the head
+            for (int i = 1; i < BodyParts.Count; i++) // int i = 1; because we skip the head
             {
-                Bodies[i].MoveToFuturePosition();
+                BodyParts[i].MoveToFuturePosition();
             }
         }
 
         public void CheckFuturePositions()
         {
-            for (int i = Bodies.Count - 1; i >= 1; i--)
+            for (int i = BodyParts.Count - 1; i >= 1; i--)
             {
-                Bodies[i].FuturePosition = Bodies[i - 1].Position;
+                BodyParts[i].FuturePosition = BodyParts[i - 1].Position;
             }
         }
 
-        public bool CheckFruit()
+        public void AddNewHead(Position p)
         {
-            foreach (int i in Game.Grid)
-            {
-                if (i == -1)
-                    return true;
-            }
-            return false;
+            BodyParts.Add(new Body(Game, BodyParts.Count + 1, CellType.Head, p));
+            Game.PlaceSnake(CellType.Head, new Position(p.X, p.Y));
         }
 
         public void AddNewBody(Position p)
         {
-            Bodies.Add(new Body(Game, Bodies.Count + 1, p));
-            Game.PlaceSnake(Bodies.Count, new Position(p.X, p.Y));
-        }
-
-        public void EatFruit()
-        {
-            if (!CheckFruit())
-            {
-                AddNewBody(Bodies[Bodies.Count - 1].Position);
-                Game.PlaceFruit(Position.GetRandomValidPosition(Game));
-            }
+            BodyParts.Add(new Body(Game, BodyParts.Count + 1, CellType.Body, p));
+            Game.PlaceSnake(CellType.Body, new Position(p.X, p.Y));
         }
     }
 }

@@ -4,14 +4,15 @@ namespace SnakeGame
 {
     class Game
     {
-        public TimeSpan CooldownDuration { get; set; }
-        public DateTime NextMoveTime { get; set; }
+        public TimeSpan FrameCooldownDuration { get; set; }
+        public DateTime NextFrameTime { get; set; }
 
-        public int[,] Grid { get; set; }
+        public CellType[,] Grid { get; set; }
         public Position Length { get; set; }
-        public char Input { get; set; }
 
         public bool Esc { get; set; }
+
+        public Input Input { get; set; }
 
         public Snake Snake { get; set; }
         public bool Win { get; set; }
@@ -19,60 +20,38 @@ namespace SnakeGame
 
         public Game(Position p)
         {
-            Grid = new int[p.Y, p.X];
+            Grid = new CellType[p.Y, p.X];
             Length = new Position(p.X - 1, p.Y - 1);
 
-            CooldownDuration = TimeSpan.FromSeconds(0.5);
-            NextMoveTime = DateTime.UtcNow + CooldownDuration;
+            FrameCooldownDuration = TimeSpan.FromSeconds(0.5);
+            NextFrameTime = DateTime.UtcNow + FrameCooldownDuration;
+
+            Input = Input.Right;
 
             Esc = false;
-
             Win = false;
             SnakeDied = false;
+
             Snake = new Snake(this, new Position(3, 4));
             PlaceFruit(Position.GetRandomValidPosition(this));
         }
 
-        public void UpdateSnake()
+        public void NewFrame()
         {
-            if (DateTime.UtcNow >= NextMoveTime && !SnakeDied && !Win)
+            if (DateTime.UtcNow >= NextFrameTime && !SnakeDied && !Win)
             {
                 CheckVictory();
                 Snake.CheckFuturePositions();
 
-                switch (Input)
-                {
-                    case 'W':
-                        Snake.Bodies[0].MoveTo(new Position(Snake.Bodies[0].Position.X, Snake.Bodies[0].Position.Y - 1));
-                        break;
+                ExecuteInput();
 
-                    case 'S':
-                        Snake.Bodies[0].MoveTo(new Position(Snake.Bodies[0].Position.X, Snake.Bodies[0].Position.Y + 1));
-                        break;
-
-                    case 'A':
-                        Snake.Bodies[0].MoveTo(new Position(Snake.Bodies[0].Position.X - 1, Snake.Bodies[0].Position.Y));
-                        break;
-
-                    case 'D':
-                        Snake.Bodies[0].MoveTo(new Position(Snake.Bodies[0].Position.X + 1, Snake.Bodies[0].Position.Y));
-                        break;
-
-                    case '~': // Esc
-                        Esc = true;
-                        break;
-
-                    default:
-                        Snake.Bodies[0].MoveTo(new Position(Snake.Bodies[0].Position.X + 1, Snake.Bodies[0].Position.Y)); // Right
-                        break;
-                }
                 if (!SnakeDied)
-                {
                     Snake.MoveBodies();
-                }
-                Snake.EatFruit();
 
-                NextMoveTime = DateTime.UtcNow + CooldownDuration;
+                EatFruit();
+
+                Screen.PrintGame(this);
+                NextFrameTime = DateTime.UtcNow + FrameCooldownDuration;
             }
         }
 
@@ -83,62 +62,105 @@ namespace SnakeGame
                 ConsoleKeyInfo keyInfo = Console.ReadKey(intercept: true);
 
                 if (keyInfo.Key == ConsoleKey.W || keyInfo.Key == ConsoleKey.UpArrow)
-                    Input = CantMoveTo() != 'W' ? 'W' : Input;
+                    Input = CantMoveTo() != Input.Up ? Input.Up : Input;
 
                 else if (keyInfo.Key == ConsoleKey.S || keyInfo.Key == ConsoleKey.DownArrow)
-                    Input = CantMoveTo() != 'S' ? 'S' : Input;
+                    Input = CantMoveTo() != Input.Down ? Input.Down : Input;
 
                 else if (keyInfo.Key == ConsoleKey.A || keyInfo.Key == ConsoleKey.LeftArrow)
-                    Input = CantMoveTo() != 'A' ? 'A' : Input;
+                    Input = CantMoveTo() != Input.Left ? Input.Left : Input;
 
                 else if (keyInfo.Key == ConsoleKey.D || keyInfo.Key == ConsoleKey.RightArrow)
-                    Input = CantMoveTo() != 'D' ? 'D' : Input;
+                    Input = CantMoveTo() != Input.Right ? Input.Right : Input;
+
+                else if (keyInfo.Key == ConsoleKey.Escape)
+                    Input = Input.Esc;
             }
         }
 
-        public char CantMoveTo()
+        public void ExecuteInput()
         {
-            Position headPos = Snake.Bodies[0].Position;
-            Position neckPos = Snake.Bodies[1].Position;
+            switch (Input)
+            {
+                case Input.Up:
+                    Snake.BodyParts[0].MoveTo(new Position(Snake.BodyParts[0].Position.X, Snake.BodyParts[0].Position.Y - 1));
+                    break;
 
-            if (neckPos.Y == headPos.Y - 1) // 
-            {
-                return 'W';
+                case Input.Down:
+                    Snake.BodyParts[0].MoveTo(new Position(Snake.BodyParts[0].Position.X, Snake.BodyParts[0].Position.Y + 1));
+                    break;
+
+                case Input.Left:
+                    Snake.BodyParts[0].MoveTo(new Position(Snake.BodyParts[0].Position.X - 1, Snake.BodyParts[0].Position.Y));
+                    break;
+
+                case Input.Right:
+                    Snake.BodyParts[0].MoveTo(new Position(Snake.BodyParts[0].Position.X + 1, Snake.BodyParts[0].Position.Y));
+                    break;
+
+                case Input.Esc:
+                    Esc = true;
+                    break;
             }
-            else if (neckPos.Y == headPos.Y + 1)
+        }
+
+        public bool CheckFruit()
+        {
+            foreach (CellType cellType in Grid)
             {
-                return 'S';
+                if (cellType == CellType.Fruit)
+                    return true;
             }
-            else if (neckPos.X == headPos.X - 1)
+            return false;
+        }
+
+        public void EatFruit()
+        {
+            if (!CheckFruit() && !Win)
             {
-                return 'A';
+                Snake.AddNewBody(Snake.BodyParts[Snake.BodyParts.Count - 1].Position);
+                PlaceFruit(Position.GetRandomValidPosition(this));
             }
-            else // (neckPos.X == headPos.X + 1)
-            {
-                return 'D';
-            }
+        }
+
+        public Input CantMoveTo()
+        {
+            Position headPos = Snake.BodyParts[0].Position;
+            Position neckPos = Snake.BodyParts[1].Position;
+
+            if (neckPos.Y < headPos.Y)
+                return Input.Up;
+
+            else if (neckPos.Y > headPos.Y)
+                return Input.Down;
+
+            else if (neckPos.X < headPos.X)
+                return Input.Left;
+
+            else // (neckPos.X > headPos.X)
+                return Input.Right;
         }
 
         public void PlaceFruit(Position p)
         {
-            Grid[p.Y, p.X] = -1;
+            Grid[p.Y, p.X] = CellType.Fruit;
         }
 
-        public void PlaceSnake(int value, Position p)
+        public void PlaceSnake(CellType cellType, Position p)
         {
-            Grid[p.Y, p.X] = value;
+            Grid[p.Y, p.X] = cellType;
         }
 
         public void RemoveSnake(Position p)
         {
-            Grid[p.Y, p.X] = 0;
+            Grid[p.Y, p.X] = CellType.Empty;
         }
 
         public void KillSnake()
         {
-            foreach (Body b in Snake.Bodies)
+            foreach (Body b in Snake.BodyParts)
             {
-                PlaceSnake(-2, b.Position);
+                PlaceSnake(CellType.DeadSnake, b.Position);
             }
 
             SnakeDied = true;
@@ -147,9 +169,9 @@ namespace SnakeGame
 
         public void Victory()
         {
-            foreach (Body b in Snake.Bodies)
+            foreach (Body b in Snake.BodyParts)
             {
-                PlaceSnake(-3, b.Position);
+                PlaceSnake(CellType.WinningSnake, b.Position);
             }
 
             Win = true;
@@ -159,18 +181,13 @@ namespace SnakeGame
         public bool CheckVictory()
         {
             bool victory = true;
-            foreach (int i in Grid)
+            foreach (int id in Grid)
             {
-                if (i == 0)
-                {
+                if (id == 0)
                     victory = false;
-                }
             }
-
             if (victory)
-            {
                 Victory();
-            }
 
             return victory;
         }

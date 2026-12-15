@@ -6,25 +6,21 @@ namespace SnakeGame
     {
         static void Main(string[] args)
         {
-            bool running = true;
-
-            Screen.PrintKeyBindings();
-
             try
             {
+                bool running = true;
+
+                Screen.PrintKeyBindings();
                 while (running == true)
                 {
                     Game game = new Game(new Position(8, 8));
 
-                    while (!game.SnakeDied || game.Win)
+                    while (!game.SnakeDied && !game.Win && !game.Esc)
                     {
-                        game.UpdateSnake();
+                        game.NewFrame();
                         game.CheckKeyboard();
                         if (game.Esc)
-                        {
                             running = false;
-                            break;
-                        }
                     }
 
                     Screen.PrintEndScreen(game);
