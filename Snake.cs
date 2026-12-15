@@ -22,7 +22,7 @@ namespace SnakeGame
         {
             for (int i = 1; i < BodyParts.Count; i++) // int i = 1; because we skip the head
             {
-                BodyParts[i].MoveToFuturePosition();
+            BodyParts[i].MoveToFuturePosition();
             }
         }
 

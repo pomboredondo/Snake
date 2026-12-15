@@ -13,7 +13,7 @@ namespace SnakeGame
                 Screen.PrintKeyBindings();
                 while (running == true)
                 {
-                    Game game = new Game(new Position(8, 8));
+                    Game game = new Game(8);
 
                     while (!game.SnakeDied && !game.Win && !game.Esc)
                     {
@@ -27,6 +27,11 @@ namespace SnakeGame
                 }
             }
             catch (GameException e)
+            {
+                Console.WriteLine("An error ocurred");
+                Console.WriteLine(e.Message);
+            }
+            catch (Exception e)
             {
                 Console.WriteLine("An error ocurred");
                 Console.WriteLine(e.Message);

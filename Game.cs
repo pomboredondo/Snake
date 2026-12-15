@@ -18,10 +18,11 @@ namespace SnakeGame
         public bool Win { get; set; }
         public bool SnakeDied { get; set; }
 
-        public Game(Position p)
+        public Game(int length)
         {
-            Grid = new CellType[p.Y, p.X];
-            Length = p;
+            length++;
+            Grid = new CellType[length, length];
+            Length = new Position(length, length);
 
             FrameCooldownDuration = TimeSpan.FromSeconds(0.5);
             NextFrameTime = DateTime.UtcNow + FrameCooldownDuration;
@@ -32,7 +33,7 @@ namespace SnakeGame
             Win = false;
             SnakeDied = false;
 
-            Snake = new Snake(this, new Position(3, 4));
+            Snake = new Snake(this, new Position(length / 2, length / 2));
             PlaceFruit(Position.GetRandomValidPosition(this));
         }
 
@@ -41,7 +42,7 @@ namespace SnakeGame
             if (DateTime.UtcNow >= NextFrameTime && !SnakeDied && !Win)
             {
                 CheckVictory();
-                
+
                 AteTheFruit();
                 Snake.CheckFuturePositions();
 
@@ -118,8 +119,14 @@ namespace SnakeGame
         {
             if (!HaveFruit() && !Win)
             {
+                Position randomValidPosition = Position.GetRandomValidPosition(this);
                 Snake.AddNewBody(Snake.BodyParts[Snake.BodyParts.Count - 1].Position);
-                PlaceFruit(Position.GetRandomValidPosition(this));
+
+                if (randomValidPosition == null)
+                    Victory();
+
+                else
+                    PlaceFruit(randomValidPosition);
             }
         }
 
@@ -140,7 +147,7 @@ namespace SnakeGame
             else if (neckPos.X > headPos.X)
                 return Input.Right;
 
-            else 
+            else
                 throw new GameException("Neck is at the same position as the head");
         }
 
@@ -174,7 +181,7 @@ namespace SnakeGame
         {
             foreach (Body b in Snake.BodyParts)
             {
-                PlaceSnake(CellType.WinningSnake, b.Position);
+                b.CellType = CellType.WinningSnake;
             }
 
             Win = true;

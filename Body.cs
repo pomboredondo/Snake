@@ -22,7 +22,7 @@ namespace SnakeGame
 
         public void MoveTo(Position p)
         {
-            if (!Position.CheckValidPosition(p, Game) || Position.CheckBodyInPosition(p, Game))
+            if ((!Position.CheckValidPosition(p, Game) || Position.CheckBodyInPosition(p, Game)) && !Game.Win)
             {
                 Game.KillSnake();
             }

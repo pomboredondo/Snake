@@ -11,7 +11,7 @@ namespace SnakeGame
             Console.WriteLine("To quit: [ Esc ]");
             Console.WriteLine();
             Console.Write("Press any key to continue");
-            Console.ReadKey();
+            Console.ReadKey(intercept: true);
         }
 
         public static void PrintEndScreen(Game game)
@@ -34,7 +34,7 @@ namespace SnakeGame
                 Console.ForegroundColor = baseConsoleColor;
                 Console.WriteLine();
                 Console.Write("Press any key to play again ");
-                Console.ReadKey();
+                Console.ReadKey(intercept: true);
             }
             else
             {

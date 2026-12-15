@@ -27,24 +27,36 @@ namespace SnakeGame
             return game.Grid[p.Y, p.X] == CellType.Body || game.Grid[p.Y, p.X] == CellType.Head;
         }
 
-        public static Position GetRandomValidPosition(Game game)
+        public static List<Position> FreePositions(Game game)
         {
-            bool forever = true;
-            while (forever)
-            {
-                int x = Random.Shared.Next(0, game.Length.X - 1);
-                int y = Random.Shared.Next(0, game.Length.Y - 1);
+            List<Position> freePositions = new List<Position>();
 
-                if (game.Grid[y, x] == CellType.Empty)
+            for (int y = 0; y < game.Length.Y - 1; y++)
+            {
+                for (int x = 0; x < game.Length.Y - 1; x++)
                 {
-                    return new Position(x, y);
-                }
-                else if (game.CheckVictory())
-                {
-                    break;
+                    if (game.Grid[y, x] == CellType.Empty)
+                    {
+                        freePositions.Add(new Position(x, y));
+                    }
                 }
             }
-            throw new GameException("No valid position");
+            return freePositions;
+        }
+
+        public static Position? GetRandomValidPosition(Game game)
+        {
+            List<Position> freePositions = FreePositions(game);
+
+            if (freePositions.Count != 0)
+            {
+                int randomNumber = Random.Shared.Next(freePositions.Count);
+                return freePositions[randomNumber];
+            }
+            else
+            {
+                return null;
+            }
         }
     }
 }
