@@ -58,6 +58,8 @@ namespace SnakeGame
 
                 Snake.MoveBodies();
 
+                Snake.EatFruit();
+
                 NextMoveTime = DateTime.UtcNow + CooldownDuration;
             }
         }
@@ -70,21 +72,44 @@ namespace SnakeGame
                 switch (keyInfo.Key)
                 {
                     case ConsoleKey.W:
-                        Direction = Direction != 'S' ? 'W' : Direction;
+                        Direction = CantMoveTo() != 'W' ? 'W' : Direction;
                         break;
 
                     case ConsoleKey.S:
-                        Direction = Direction != 'W' ? 'S' : Direction;
+                        Direction = CantMoveTo() != 'S' ? 'S' : Direction;
                         break;
 
                     case ConsoleKey.A:
-                        Direction = Direction != 'D' ? 'A' : Direction;
+                        Direction = CantMoveTo() != 'A' ? 'A' : Direction;
                         break;
 
                     case ConsoleKey.D:
-                        Direction = Direction != 'A' ? 'D' : Direction;
+                        Direction = CantMoveTo() != 'D' ? 'D' : Direction;
                         break;
                 }
+            }
+        }
+
+        public char CantMoveTo()
+        {
+            Position headPos = Snake.Bodies[0].Position;
+            Position neckPos = Snake.Bodies[1].Position;
+
+            if (neckPos.Y == headPos.Y - 1) // 
+            {
+                return 'W';
+            }
+            else if (neckPos.Y == headPos.Y + 1)
+            {
+                return 'S';
+            }
+            else if (neckPos.X == headPos.X - 1)
+            {
+                return 'A';
+            }
+            else // (neckPos.X == headPos.X + 1)
+            {
+                return 'D';
             }
         }
 
