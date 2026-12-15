@@ -7,18 +7,16 @@ namespace SnakeGame
         public Game Game { get; set; }
 
         public List<Body> Bodies { get; set; }
-        public int BodiesCount { get; set; }
 
         public Snake(Game game, Position p)
         {
             Game = game;
 
             Bodies = new List<Body>();
-            BodiesCount = 1;
 
             for (int i = 0; i < 4; i++) // Start 4 Bodies
             {
-                AddNewBodie(new Position(p.X - (BodiesCount - 1), p.Y));
+                AddNewBody(new Position(p.X - Bodies.Count, p.Y));
             }
         }
 
@@ -48,18 +46,17 @@ namespace SnakeGame
             return false;
         }
 
-        public void AddNewBodie(Position p)
+        public void AddNewBody(Position p)
         {
-            Bodies.Add(new Body(Game, BodiesCount, p));
-            Game.PlaceSnake(BodiesCount, new Position(p.X, p.Y));
-            BodiesCount++;
+            Bodies.Add(new Body(Game, Bodies.Count + 1, p));
+            Game.PlaceSnake(Bodies.Count, new Position(p.X, p.Y));
         }
 
         public void EatFruit()
         {
             if (!CheckFruit())
             {
-                AddNewBodie(Bodies[BodiesCount - 2].Position);
+                AddNewBody(Bodies[Bodies.Count - 1].Position);
                 Game.PlaceFruit(Position.GetRandomValidPosition(Game));
             }
         }

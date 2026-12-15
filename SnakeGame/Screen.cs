@@ -18,7 +18,7 @@ namespace SnakeGame
         {
             if (!game.Esc)
             {
-                ConsoleColor aux = Console.ForegroundColor;
+                ConsoleColor baseConsoleColor = Console.ForegroundColor;
                 if (game.Win)
                 {
                     Console.ForegroundColor = ConsoleColor.Green;
@@ -31,7 +31,7 @@ namespace SnakeGame
                     Console.WriteLine("GAME OVER");
                     Console.WriteLine("YOU DIED");
                 }
-                Console.ForegroundColor = aux;
+                Console.ForegroundColor = baseConsoleColor;
                 Console.WriteLine();
                 Console.Write("Press [ Esc ] to quit or any key to play again ");
                 Console.ReadKey();

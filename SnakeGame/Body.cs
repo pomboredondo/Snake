@@ -33,7 +33,6 @@ namespace SnakeGame
                 Position = p;
                 Screen.PrintGame(Game);
             }
-            
         }
 
         public void MoveToFuturePosition()
