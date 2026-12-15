@@ -4,7 +4,7 @@ namespace SnakeGame
 {
     static class Screen
     {
-        public static void PrintScreen(Game game) // □ ▢ ■ ▪ ▫ ▣ ▤ ▥ ▦ ▧ // # , - 
+        public static void PrintGame(Game game) // □ ▢ ■ ▪ ▫ ▣ ▤ ▥ ▦ ▧ // # , - 
         {
             Console.Clear();
             for (int i = 0; i < 8; i++)

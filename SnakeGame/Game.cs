@@ -13,7 +13,6 @@ namespace SnakeGame
         public char Direction { get; set; }
 
         public Snake Snake { get; set; }
-        public bool Dead { get; set; }
         public bool Win { get; set; }
 
         public Game(Position p)
@@ -22,20 +21,16 @@ namespace SnakeGame
             Grid = new int[p.Y, p.X];
             Snake = new Snake(this, new Position(4, 4));
 
-            Dead = false;
             Win = false;
             CooldownDuration = TimeSpan.FromSeconds(0.75);
-            NextMoveTime = DateTime.UtcNow;
+            NextMoveTime = DateTime.UtcNow + CooldownDuration;
         }
 
         public void UpdateSnakePosition()
         {
-            if (DateTime.UtcNow >= NextMoveTime)
+            if (DateTime.UtcNow >= NextMoveTime && !Snake.Dead)
             {
-                foreach (Body b in Snake.Bodies)
-                {
-                    b.MoveTo();
-                }
+                Snake.CheckFuturePositions();
 
                 switch (Direction)
                 {
@@ -59,6 +54,9 @@ namespace SnakeGame
                         Snake.Bodies[0].MoveTo(new Position(Snake.Bodies[0].Position.X + 1, Snake.Bodies[0].Position.Y)); // Right
                         break;
                 }
+                if (!Snake.Dead)
+
+                Snake.MoveBodies();
 
                 NextMoveTime = DateTime.UtcNow + CooldownDuration;
             }
@@ -72,19 +70,19 @@ namespace SnakeGame
                 switch (keyInfo.Key)
                 {
                     case ConsoleKey.W:
-                        Direction = 'W';
+                        Direction = Direction != 'S' ? 'W' : Direction;
                         break;
 
                     case ConsoleKey.S:
-                        Direction = 'S';
+                        Direction = Direction != 'W' ? 'S' : Direction;
                         break;
 
                     case ConsoleKey.A:
-                        Direction = 'A';
+                        Direction = Direction != 'D' ? 'A' : Direction;
                         break;
 
                     case ConsoleKey.D:
-                        Direction = 'D';
+                        Direction = Direction != 'A' ? 'D' : Direction;
                         break;
                 }
             }
