@@ -1,0 +1,16 @@
+/home/umhamster/Projetos/Snake - C#/SnakeGame/bin/Debug/net11.0/SnakeGame
+/home/umhamster/Projetos/Snake - C#/SnakeGame/bin/Debug/net11.0/SnakeGame.deps.json
+/home/umhamster/Projetos/Snake - C#/SnakeGame/bin/Debug/net11.0/SnakeGame.runtimeconfig.json
+/home/umhamster/Projetos/Snake - C#/SnakeGame/bin/Debug/net11.0/SnakeGame.runtimeconfig.dev.json
+/home/umhamster/Projetos/Snake - C#/SnakeGame/bin/Debug/net11.0/SnakeGame.dll
+/home/umhamster/Projetos/Snake - C#/SnakeGame/bin/Debug/net11.0/SnakeGame.pdb
+/home/umhamster/Projetos/Snake - C#/SnakeGame/obj/Debug/net11.0/SnakeGame.GeneratedMSBuildEditorConfig.editorconfig
+/home/umhamster/Projetos/Snake - C#/SnakeGame/obj/Debug/net11.0/SnakeGame.AssemblyInfoInputs.cache
+/home/umhamster/Projetos/Snake - C#/SnakeGame/obj/Debug/net11.0/SnakeGame.AssemblyInfo.cs
+/home/umhamster/Projetos/Snake - C#/SnakeGame/obj/Debug/net11.0/SnakeGame.csproj.CoreCompileInputs.cache
+/home/umhamster/Projetos/Snake - C#/SnakeGame/obj/Debug/net11.0/SnakeGame.dll
+/home/umhamster/Projetos/Snake - C#/SnakeGame/obj/Debug/net11.0/refint/SnakeGame.dll
+/home/umhamster/Projetos/Snake - C#/SnakeGame/obj/Debug/net11.0/SnakeGame.pdb
+/home/umhamster/Projetos/Snake - C#/SnakeGame/obj/Debug/net11.0/SnakeGame.genruntimeconfig.cache
+/home/umhamster/Projetos/Snake - C#/SnakeGame/obj/Debug/net11.0/ref/SnakeGame.dll
+/home/umhamster/Projetos/Snake - C#/SnakeGame/obj/Debug/net11.0/SnakeGame.csproj.Up2Date
