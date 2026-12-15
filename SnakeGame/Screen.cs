@@ -4,7 +4,46 @@ namespace SnakeGame
 {
     static class Screen
     {
-        public static void PrintGame(Game game) // □ ▢ ■ ▪ ▫ ▣ ▤ ▥ ▦ ▧ // # , - 
+        public static void PrintKeyBindings()
+        {
+            Console.WriteLine("Key bindings:");
+            Console.WriteLine("To move: [ W A S D ]");
+            Console.WriteLine("To quit: [ Esc ]");
+            Console.WriteLine();
+            Console.Write("Press any key to continue");
+            Console.ReadKey();
+        }
+
+        public static void PrintEndScreen(Game game)
+        {
+            if (!game.Esc)
+            {
+                ConsoleColor aux = Console.ForegroundColor;
+                if (game.Win)
+                {
+                    Console.ForegroundColor = ConsoleColor.Green;
+                    Console.WriteLine("GAME OVER");
+                    Console.WriteLine("YOU WIN");
+                }
+                else if (game.SnakeDied)
+                {
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    Console.WriteLine("GAME OVER");
+                    Console.WriteLine("YOU DIED");
+                }
+                Console.ForegroundColor = aux;
+                Console.WriteLine();
+                Console.Write("Press [ Esc ] to quit or any key to play again ");
+                Console.ReadKey();
+            }
+            else
+            {
+                Console.Clear();
+                Console.WriteLine("Thanks for playing!");
+            }
+        }
+
+        public static void PrintGame(Game game)
         {
             Console.Clear();
             for (int i = 0; i < game.Length.Y; i++)
@@ -36,7 +75,7 @@ namespace SnakeGame
                         Console.Write("■ ");
                         Console.ForegroundColor = aux;
                     }
-                     else if (game.Grid[i, j] == 1) // Snake head
+                    else if (game.Grid[i, j] == 1) // Snake head
                     {
                         ConsoleColor aux = Console.ForegroundColor;
                         Console.ForegroundColor = ConsoleColor.DarkGreen;
@@ -48,7 +87,7 @@ namespace SnakeGame
                         ConsoleColor aux = Console.ForegroundColor;
                         Console.ForegroundColor = ConsoleColor.Green;
                         //Console.Write(game.Grid[i, j] + " "); // Debug
-                        Console.Write("▦ "); 
+                        Console.Write("▦ ");
                         Console.ForegroundColor = aux;
                     }
                 }
@@ -56,7 +95,5 @@ namespace SnakeGame
             }
             Console.WriteLine();
         }
-
-
     }
 }

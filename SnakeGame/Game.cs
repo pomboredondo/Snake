@@ -9,7 +9,9 @@ namespace SnakeGame
 
         public int[,] Grid { get; set; }
         public Position Length { get; set; }
-        public char Direction { get; set; }
+        public char Input { get; set; }
+
+        public bool Esc { get; set; }
 
         public Snake Snake { get; set; }
         public bool Win { get; set; }
@@ -23,21 +25,22 @@ namespace SnakeGame
             CooldownDuration = TimeSpan.FromSeconds(0.5);
             NextMoveTime = DateTime.UtcNow + CooldownDuration;
 
+            Esc = false;
+
             Win = false;
             SnakeDied = false;
-            Snake = new Snake(this, new Position(4, 4));
+            Snake = new Snake(this, new Position(3, 4));
             PlaceFruit(Position.GetRandomValidPosition(this));
         }
 
-        public void UpdateSnakePosition()
+        public void UpdateSnake()
         {
-
             if (DateTime.UtcNow >= NextMoveTime && !SnakeDied && !Win)
             {
                 CheckVictory();
                 Snake.CheckFuturePositions();
 
-                switch (Direction)
+                switch (Input)
                 {
                     case 'W':
                         Snake.Bodies[0].MoveTo(new Position(Snake.Bodies[0].Position.X, Snake.Bodies[0].Position.Y - 1));
@@ -55,6 +58,10 @@ namespace SnakeGame
                         Snake.Bodies[0].MoveTo(new Position(Snake.Bodies[0].Position.X + 1, Snake.Bodies[0].Position.Y));
                         break;
 
+                    case '~': // Esc
+                        Esc = true;
+                        break;
+
                     default:
                         Snake.Bodies[0].MoveTo(new Position(Snake.Bodies[0].Position.X + 1, Snake.Bodies[0].Position.Y)); // Right
                         break;
@@ -69,7 +76,7 @@ namespace SnakeGame
             }
         }
 
-        public void CheckWASD()
+        public void CheckKeyboard()
         {
             if (Console.KeyAvailable)
             {
@@ -77,20 +84,24 @@ namespace SnakeGame
                 switch (keyInfo.Key)
                 {
                     case ConsoleKey.W:
-                        Direction = CantMoveTo() != 'W' ? 'W' : Direction;
+                        Input = CantMoveTo() != 'W' ? 'W' : Input;
                         break;
 
                     case ConsoleKey.S:
-                        Direction = CantMoveTo() != 'S' ? 'S' : Direction;
+                        Input = CantMoveTo() != 'S' ? 'S' : Input;
                         break;
 
                     case ConsoleKey.A:
-                        Direction = CantMoveTo() != 'A' ? 'A' : Direction;
+                        Input = CantMoveTo() != 'A' ? 'A' : Input;
                         break;
 
                     case ConsoleKey.D:
-                        Direction = CantMoveTo() != 'D' ? 'D' : Direction;
+                        Input = CantMoveTo() != 'D' ? 'D' : Input;
                         break;
+
+                    case ConsoleKey.Escape:
+                        Input = '~';
+                    break;
                 }
             }
         }
