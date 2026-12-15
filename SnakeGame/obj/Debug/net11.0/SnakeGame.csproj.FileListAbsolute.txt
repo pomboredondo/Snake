@@ -14,3 +14,4 @@
 /home/umhamster/Projetos/Snake - C#/SnakeGame/obj/Debug/net11.0/SnakeGame.genruntimeconfig.cache
 /home/umhamster/Projetos/Snake - C#/SnakeGame/obj/Debug/net11.0/ref/SnakeGame.dll
 /home/umhamster/Projetos/Snake - C#/SnakeGame/obj/Debug/net11.0/SnakeGame.csproj.Up2Date
+/home/umhamster/Projetos/Snake - C#/SnakeGame/obj/Debug/net11.0/SnakeGame.sourcelink.json

@@ -6,9 +6,6 @@ namespace SnakeGame
     {
         public Game Game { get; set; }
 
-        public int HeadX { get; set; }
-        public int HeadY { get; set; }
-
         public List<Body> Bodies { get; set; } = new List<Body>();
         public int BodiesCount { get; set; } = 1;
 
@@ -16,7 +13,7 @@ namespace SnakeGame
         {
             Game = game;
 
-            for (int i = 0; i < 4; i++)
+            for (int i = 0; i < 4; i++) // Start 4 Bodies
             {
                 Bodies.Add(new Body(Game, BodiesCount, new Position(p.X - (BodiesCount - 1), p.Y)));
                 Game.PlaceSnake(BodiesCount, new Position(p.X - (BodiesCount - 1), p.Y));

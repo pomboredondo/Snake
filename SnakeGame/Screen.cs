@@ -22,6 +22,13 @@ namespace SnakeGame
                         Console.Write("■ ");
                         Console.ForegroundColor = aux;
                     }
+                    else if (game.Grid[i, j] == -2) // Snake morta
+                    {
+                        ConsoleColor aux = Console.ForegroundColor;
+                        Console.ForegroundColor = ConsoleColor.White;
+                        Console.Write("■ ");
+                        Console.ForegroundColor = aux;
+                    }
                     else if (game.Grid[i, j] > 0) // Snake
                     {
                         ConsoleColor aux = Console.ForegroundColor;

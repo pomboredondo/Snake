@@ -8,16 +8,18 @@ namespace SnakeGame
         {
             try
             {
-                bool update = true;
-
                 Game game = new Game(new Position(8, 8));
                 game.PlaceFruit(new Position(4, 2));
 
-                while (update)
+                while (!game.Dead)
                 {
                     game.UpdateSnakePosition();
                     game.CheckWASD();
                 }
+
+                string message = game.Dead ? "YOU DIED" : "YOU WIN";
+                Console.WriteLine(message);
+
             }
             catch (Exception e)
             {

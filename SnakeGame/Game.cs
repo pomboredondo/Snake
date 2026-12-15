@@ -5,27 +5,38 @@ namespace SnakeGame
 {
     class Game
     {
-        public TimeSpan CooldownDuration { get; set; } = TimeSpan.FromSeconds(1.5);
-        public DateTime NextMoveTime { get; set; } = DateTime.UtcNow;
+        public TimeSpan CooldownDuration { get; set; }
+        public DateTime NextMoveTime { get; set; }
 
         public int[,] Grid { get; set; }
         public Position Length { get; set; }
         public char Direction { get; set; }
 
         public Snake Snake { get; set; }
+        public bool Dead { get; set; }
+        public bool Win { get; set; }
 
         public Game(Position p)
         {
             Length = new Position(p.X - 1, p.Y - 1);
-
             Grid = new int[p.Y, p.X];
             Snake = new Snake(this, new Position(4, 4));
+
+            Dead = false;
+            Win = false;
+            CooldownDuration = TimeSpan.FromSeconds(0.75);
+            NextMoveTime = DateTime.UtcNow;
         }
 
         public void UpdateSnakePosition()
         {
             if (DateTime.UtcNow >= NextMoveTime)
             {
+                foreach (Body b in Snake.Bodies)
+                {
+                    b.MoveTo();
+                }
+
                 switch (Direction)
                 {
                     case 'W':
