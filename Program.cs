@@ -26,7 +26,7 @@ namespace SnakeGame
                     Screen.PrintEndScreen(game);
                 }
             }
-            catch (Exception e)
+            catch (GameException e)
             {
                 Console.WriteLine("An error ocurred");
                 Console.WriteLine(e.Message);

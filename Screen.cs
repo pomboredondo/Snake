@@ -46,11 +46,11 @@ namespace SnakeGame
         public static void PrintGame(Game game)
         {
             Console.Clear();
-            for (int i = 0; i < game.Length.Y; i++)
+            for (int i = 0; i < game.Length.Y - 1; i++)
             {
-                for (int j = 0; j < game.Length.X; j++)
+                for (int j = 0; j < game.Length.X - 1; j++)
                 {
-                    if (game.Grid[i, j] == 0) // Null
+                    if (game.Grid[i, j] == CellType.Empty)
                     {
                         Console.Write("▢ ");
                     }
@@ -88,6 +88,10 @@ namespace SnakeGame
                         Console.ForegroundColor = ConsoleColor.Yellow;
                         Console.Write("■ ");
                         Console.ForegroundColor = aux;
+                    }
+                    else
+                    {
+                        throw new GameException($"Unknown celltype in the grid {game.Grid[i, j]}");
                     }
                 }
                 Console.WriteLine();

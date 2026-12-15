@@ -21,7 +21,7 @@ namespace SnakeGame
         public Game(Position p)
         {
             Grid = new CellType[p.Y, p.X];
-            Length = new Position(p.X - 1, p.Y - 1);
+            Length = p;
 
             FrameCooldownDuration = TimeSpan.FromSeconds(0.5);
             NextFrameTime = DateTime.UtcNow + FrameCooldownDuration;
@@ -41,14 +41,14 @@ namespace SnakeGame
             if (DateTime.UtcNow >= NextFrameTime && !SnakeDied && !Win)
             {
                 CheckVictory();
+                
+                AteTheFruit();
                 Snake.CheckFuturePositions();
 
                 ExecuteInput();
 
                 if (!SnakeDied)
                     Snake.MoveBodies();
-
-                EatFruit();
 
                 Screen.PrintGame(this);
                 NextFrameTime = DateTime.UtcNow + FrameCooldownDuration;
@@ -104,7 +104,7 @@ namespace SnakeGame
             }
         }
 
-        public bool CheckFruit()
+        public bool HaveFruit()
         {
             foreach (CellType cellType in Grid)
             {
@@ -114,9 +114,9 @@ namespace SnakeGame
             return false;
         }
 
-        public void EatFruit()
+        public void AteTheFruit()
         {
-            if (!CheckFruit() && !Win)
+            if (!HaveFruit() && !Win)
             {
                 Snake.AddNewBody(Snake.BodyParts[Snake.BodyParts.Count - 1].Position);
                 PlaceFruit(Position.GetRandomValidPosition(this));
@@ -137,8 +137,11 @@ namespace SnakeGame
             else if (neckPos.X < headPos.X)
                 return Input.Left;
 
-            else // (neckPos.X > headPos.X)
+            else if (neckPos.X > headPos.X)
                 return Input.Right;
+
+            else 
+                throw new GameException("Neck is at the same position as the head");
         }
 
         public void PlaceFruit(Position p)
@@ -181,9 +184,9 @@ namespace SnakeGame
         public bool CheckVictory()
         {
             bool victory = true;
-            foreach (int id in Grid)
+            foreach (CellType cellType in Grid)
             {
-                if (id == 0)
+                if (cellType == CellType.Empty)
                     victory = false;
             }
             if (victory)

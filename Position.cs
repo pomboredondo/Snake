@@ -19,12 +19,12 @@ namespace SnakeGame
 
         public static bool CheckValidPosition(Position p, Game game)
         {
-            return p.Y >= 0 && p.Y < game.Length.Y && p.X >= 0 && p.X < game.Length.X;
+            return p.Y >= 0 && p.Y < game.Length.Y - 1 && p.X >= 0 && p.X < game.Length.X - 1;
         }
 
         public static bool CheckBodyInPosition(Position p, Game game)
         {
-            return game.Grid[p.Y, p.X] == CellType.Body;
+            return game.Grid[p.Y, p.X] == CellType.Body || game.Grid[p.Y, p.X] == CellType.Head;
         }
 
         public static Position GetRandomValidPosition(Game game)
@@ -32,8 +32,8 @@ namespace SnakeGame
             bool forever = true;
             while (forever)
             {
-                int x = Random.Shared.Next(0, game.Length.X);
-                int y = Random.Shared.Next(0, game.Length.Y);
+                int x = Random.Shared.Next(0, game.Length.X - 1);
+                int y = Random.Shared.Next(0, game.Length.Y - 1);
 
                 if (game.Grid[y, x] == CellType.Empty)
                 {
@@ -44,7 +44,7 @@ namespace SnakeGame
                     break;
                 }
             }
-            return new Position();
+            throw new GameException("No valid position");
         }
     }
 }
