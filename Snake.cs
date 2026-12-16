@@ -14,7 +14,7 @@ namespace SnakeGame
             BodyParts = new List<Body>();
 
             AddNewHead(new Position(p.X, p.Y)); // Start 1 Head
-            for (int i = 0; i < 3; i++)         // Start 3 Bodies
+            for (int i = 0; i < 1; i++)         // Start 3 Bodies
                 AddNewBody(new Position(p.X - BodyParts.Count, p.Y));
         }
 
@@ -22,7 +22,7 @@ namespace SnakeGame
         {
             for (int i = 1; i < BodyParts.Count; i++) // int i = 1; because we skip the head
             {
-            BodyParts[i].MoveToFuturePosition();
+                BodyParts[i].MoveToFuturePosition();
             }
         }
 

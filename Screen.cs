@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics;
 
 namespace SnakeGame
 {
@@ -50,48 +51,42 @@ namespace SnakeGame
             {
                 for (int j = 0; j < game.Length.X - 1; j++)
                 {
-                    if (game.Grid[i, j] == CellType.Empty)
+                    ConsoleColor foregroundColor = Console.ForegroundColor;
+                    switch (game.Grid[i, j])
                     {
-                        Console.Write("▢ ");
+                        case CellType.Empty:
+                            Console.Write("- ");
+                            break;
+
+                        case CellType.Body:
+                            Console.ForegroundColor = ConsoleColor.Green;
+                            break;
+
+                        case CellType.Head:
+                            Console.ForegroundColor = ConsoleColor.DarkGreen;
+                            break;
+
+                        case CellType.Fruit:
+                            Console.ForegroundColor = ConsoleColor.Red;
+                            break;
+
+                        case CellType.DeadSnake:
+                            Console.ForegroundColor = ConsoleColor.White;
+                            break;
+
+                        case CellType.WinningSnake:
+                            Console.ForegroundColor = ConsoleColor.Yellow;
+                            break;
+
+                        default:
+                            Console.ForegroundColor = foregroundColor;
+                            throw new GameException($"Unknown celltype in the grid {game.Grid[i, j]}");
                     }
-                    else if (game.Grid[i, j] == CellType.Body)
+
+                    if (game.Grid[i, j] != CellType.Empty)
                     {
-                        ConsoleColor aux = Console.ForegroundColor;
-                        Console.ForegroundColor = ConsoleColor.Green;
-                        Console.Write("▦ ");
-                        Console.ForegroundColor = aux;
-                    }
-                    else if (game.Grid[i, j] == CellType.Head)
-                    {
-                        ConsoleColor aux = Console.ForegroundColor;
-                        Console.ForegroundColor = ConsoleColor.DarkGreen;
-                        Console.Write("▦ ");
-                        Console.ForegroundColor = aux;
-                    }
-                    else if (game.Grid[i, j] == CellType.Fruit)
-                    {
-                        ConsoleColor aux = Console.ForegroundColor;
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        Console.Write("■ ");
-                        Console.ForegroundColor = aux;
-                    }
-                    else if (game.Grid[i, j] == CellType.DeadSnake)
-                    {
-                        ConsoleColor aux = Console.ForegroundColor;
-                        Console.ForegroundColor = ConsoleColor.White;
-                        Console.Write("■ ");
-                        Console.ForegroundColor = aux;
-                    }
-                    else if (game.Grid[i, j] == CellType.WinningSnake)
-                    {
-                        ConsoleColor aux = Console.ForegroundColor;
-                        Console.ForegroundColor = ConsoleColor.Yellow;
-                        Console.Write("■ ");
-                        Console.ForegroundColor = aux;
-                    }
-                    else
-                    {
-                        throw new GameException($"Unknown celltype in the grid {game.Grid[i, j]}");
+                        Console.Write("# ");
+                        Console.ForegroundColor = foregroundColor;
                     }
                 }
                 Console.WriteLine();
