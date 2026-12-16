@@ -24,7 +24,7 @@ namespace SnakeGame
             Grid = new CellType[length, length];
             Length = new Position(length, length);
 
-            FrameCooldownDuration = TimeSpan.FromSeconds(0.5);
+            FrameCooldownDuration = TimeSpan.FromSeconds(0.35); // Slow: 0.5 // Medium: 0.35 // Fast: 0.25
             NextFrameTime = DateTime.UtcNow + FrameCooldownDuration;
 
             Input = Input.Right;
@@ -33,16 +33,14 @@ namespace SnakeGame
             Win = false;
             SnakeDied = false;
 
-            Snake = new Snake(this, new Position(length / 2, length / 2));
-            PlaceFruit(Position.GetRandomValidPosition(this));
+            Snake = new Snake(this, new Position(length / 2, length / 2), 3);
+            PlaceCell(Position.GetRandomValidPosition(this), CellType.Fruit);
         }
 
         public void NewFrame()
         {
             if (DateTime.UtcNow >= NextFrameTime && !SnakeDied && !Win)
             {
-                CheckVictory();
-
                 AteTheFruit();
                 Snake.CheckFuturePositions();
 
@@ -126,7 +124,7 @@ namespace SnakeGame
                     Victory();
 
                 else
-                    PlaceFruit(randomValidPosition);
+                    PlaceCell(randomValidPosition, CellType.Fruit);
             }
         }
 
@@ -151,17 +149,12 @@ namespace SnakeGame
                 throw new GameException("Neck is at the same position as the head");
         }
 
-        public void PlaceFruit(Position p)
-        {
-            Grid[p.Y, p.X] = CellType.Fruit;
-        }
-
-        public void PlaceSnake(CellType cellType, Position p)
+        public void PlaceCell(Position p, CellType cellType)
         {
             Grid[p.Y, p.X] = cellType;
         }
 
-        public void RemoveSnake(Position p)
+        public void RemoveCell(Position p)
         {
             Grid[p.Y, p.X] = CellType.Empty;
         }
@@ -170,7 +163,7 @@ namespace SnakeGame
         {
             foreach (Body b in Snake.BodyParts)
             {
-                PlaceSnake(CellType.DeadSnake, b.Position);
+                PlaceCell(b.Position, CellType.DeadSnake);
             }
 
             SnakeDied = true;
@@ -187,20 +180,5 @@ namespace SnakeGame
             Win = true;
             Screen.PrintGame(this);
         }
-
-        public bool CheckVictory()
-        {
-            bool victory = true;
-            foreach (CellType cellType in Grid)
-            {
-                if (cellType == CellType.Empty)
-                    victory = false;
-            }
-            if (victory)
-                Victory();
-
-            return victory;
-        }
-
     }
 }

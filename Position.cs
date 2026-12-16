@@ -53,10 +53,7 @@ namespace SnakeGame
                 int randomNumber = Random.Shared.Next(freePositions.Count);
                 return freePositions[randomNumber];
             }
-            else
-            {
-                return null;
-            }
+            return null;
         }
     }
 }

@@ -47,11 +47,12 @@ namespace SnakeGame
         public static void PrintGame(Game game)
         {
             Console.Clear();
+            ConsoleColor foregroundColor = Console.ForegroundColor;
+
             for (int i = 0; i < game.Length.Y - 1; i++)
             {
                 for (int j = 0; j < game.Length.X - 1; j++)
                 {
-                    ConsoleColor foregroundColor = Console.ForegroundColor;
                     switch (game.Grid[i, j])
                     {
                         case CellType.Empty:
